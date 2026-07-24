@@ -5,7 +5,7 @@ import noPoster from "../assets/no_poster.png";
 const MovieCard = ({ movie }) => {
  
   return (
-    <div className="bg-black/70 rounded-2xl overflow-hidden shadow-lg hover:-translate-y-1 transition duration-300 max-w-sm">
+    <div className="bg-black/70 rounded-2xl overflow-hidden shadow-lg hover:-translate-y-1 transition duration-300 max-w-sm ">
 
       {/* Poster */}
       <div className="relative">
@@ -17,13 +17,13 @@ const MovieCard = ({ movie }) => {
           e.currentTarget.src = noPoster;
          }}
 
-          className="w-full h-96 object-cover"
+          className="w-full h-60 object-cover"
         />
 
         {/* IMDb Rating */}
         <div className="absolute top-3 right-3 bg-yellow-400 text-black px-2 py-1 rounded-lg flex items-center gap-1 text-sm font-semibold">
           <Star size={15} fill="black" />
-         {movie.imdb.rating}
+         {movie?.imdb?.rating}
         </div>
       </div>
 

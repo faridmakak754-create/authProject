@@ -1,15 +1,22 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import {
-  Menu,
-  X,
-  Clapperboard,
-  User,
-  Bookmark,
-} from "lucide-react";
+import { Link,useNavigate } from "react-router-dom";
+import { Menu, X, Clapperboard, User, Bookmark, } from "lucide-react";
+import { useAuthStore } from "../stores/authStore";
+import { useMovieStore } from "../stores/movieStore";
 
 const NavBar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { user, isAuthenticated } = useAuthStore();
+  const initials = user?.name?.split(" ").map((word) => word.charAt(0)).join("").toUpperCase();
+  const { search, setSearch } = useMovieStore();
+   const navigate =useNavigate();
+
+  // handle submit to navigate
+  const handleSearch =(e)=>{
+    if (e.key === "Enter"){
+      navigate("/movies")
+    } 
+  };
 
   useEffect(() => {
     if (menuOpen) {
@@ -42,11 +49,12 @@ const NavBar = () => {
                 <h1 className="text-2xl font-bold text-white">
                   Cine<span className="text-pink-500">Verse</span>
                 </h1>
-                <p className="text-xs text-gray-400">
+                <p className="text-xs text-gray-400 max-lg:hidden">
                   Movies • TV Shows • Entertainment
                 </p>
               </div>
             </Link>
+
 
             {/* Desktop Menu */}
             <div className="hidden md:flex items-center gap-8">
@@ -71,6 +79,8 @@ const NavBar = () => {
               </Link>
             </div>
 
+          
+
             {/* Desktop Right */}
             <div className="hidden md:flex items-center gap-5">
               <Link
@@ -83,14 +93,20 @@ const NavBar = () => {
                   5
                 </span>
               </Link>
-
-              <Link
-                to="/login"
-                className="flex items-center gap-2 rounded-full bg-pink-600 px-5 py-2 text-white hover:bg-pink-700"
-              >
-                <User size={18} />
-                Sign In
-              </Link>
+              {isAuthenticated ? (
+                <Link to="/profile">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-pink-600 text-white font-bold">
+                    {initials}
+                  </div>
+                </Link>
+              ) : (
+                <Link
+                  to="/login"
+                  className="flex items-center gap-2 rounded-full bg-pink-600 px-5 py-2 text-white hover:bg-pink-700"
+                >
+                  Sign In
+                </Link>
+              )}
             </div>
 
             {/* Mobile Menu Button */}
@@ -102,21 +118,36 @@ const NavBar = () => {
             </button>
           </div>
         </div>
+
+        {/* Second Row - Only when logged in */}
+        {isAuthenticated && (
+          <div className="border-t border-zinc-800">
+            <div className="max-w-7xl mx-auto px-6 py-3">
+              <input
+                type="text"
+                placeholder="Search movies..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                onKeyDown={handleSearch}
+                className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-3 text-white placeholder:text-gray-400 focus:border-pink-500 focus:outline-none"
+              />
+            </div>
+          </div>
+        )}
+
       </nav>
 
       {/* Overlay */}
       <div
         onClick={() => setMenuOpen(false)}
-        className={`fixed inset-0 z-40 bg-black/70 transition-opacity duration-300 md:hidden ${
-          menuOpen ? "visible opacity-100" : "invisible opacity-0"
-        }`}
+        className={`fixed inset-0 z-40 bg-black/70 transition-opacity duration-300 md:hidden ${menuOpen ? "visible opacity-100" : "invisible opacity-0"
+          }`}
       />
 
       {/* Sidebar */}
       <aside
-        className={`fixed top-0 left-0 z-50 h-screen w-72 bg-gradient-to-b from-black via-zinc-900 to-gray-900 transition-transform duration-300 md:hidden ${
-          menuOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
+        className={`fixed top-0 left-0 z-50 h-screen w-72 bg-gradient-to-b from-black via-zinc-900 to-gray-900 transition-transform duration-300 md:hidden ${menuOpen ? "translate-x-0" : "-translate-x-full"
+          }`}
       >
         <div className="flex items-center justify-between border-b border-gray-800 p-6">
           <h2 className="text-xl font-bold text-white">
@@ -153,14 +184,28 @@ const NavBar = () => {
             Watchlist
           </Link>
 
-          <Link
-            to="/login"
-            onClick={() => setMenuOpen(false)}
-            className="mt-4 flex items-center justify-center gap-2 rounded-lg bg-pink-600 py-3 text-white hover:bg-pink-700"
-          >
-            <User size={18} />
-            Sign In
-          </Link>
+          {/* login / profile */}
+          {isAuthenticated ? (
+            <Link
+              to="/profile"
+              onClick={() => setMenuOpen(false)}
+              className="mt-4 flex items-center justify-center gap-3 rounded-lg bg-pink-600 py-3 text-white hover:bg-pink-700"
+            >
+              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-pink-600 font-bold">
+                {initials}
+              </div>
+              <span>Profile</span>
+            </Link>
+          ) : (
+            <Link
+              to="/login"
+              onClick={() => setMenuOpen(false)}
+              className="mt-4 flex items-center justify-center gap-2 rounded-lg bg-pink-600 py-3 text-white hover:bg-pink-700"
+            >
+              <User size={18} />
+              Sign In
+            </Link>
+          )}
         </div>
       </aside>
     </>

@@ -16,7 +16,6 @@ const OtpPage = () => {
     const otp = inputRefs.current.map((input) => input.value).join("");
 
     const result = await signupVerification(otp);
-
     if (result) {
       navigate("/login");
     }
@@ -92,7 +91,7 @@ const OtpPage = () => {
             disabled={isLoading}
             className="w-full rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 py-3 font-semibold text-white transition duration-300 hover:scale-[1.02] hover:from-pink-600 hover:to-rose-600 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {isLoading ? "Verifying..." : "Verify OTP"}
+            {isLoading ? "Verifying......" : "Verify OTP"}
           </button>
 
           {/* Resend */}
